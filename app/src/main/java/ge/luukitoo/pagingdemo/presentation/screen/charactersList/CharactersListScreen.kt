@@ -31,6 +31,7 @@ import coil3.compose.AsyncImage
 import ge.luukitoo.pagingdemo.data.RetrofitInstance
 import ge.luukitoo.pagingdemo.data.remote.model.CharactersList
 import ge.luukitoo.pagingdemo.data.repository.CharactersRepository
+import ge.luukitoo.pagingdemo.domain.usecase.GetCharactersListUseCase
 import ge.luukitoo.pagingdemo.presentation.extension.appendedPagingDecoration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,8 +39,9 @@ import ge.luukitoo.pagingdemo.presentation.extension.appendedPagingDecoration
 fun CharactersListScreen(
     viewModel: CharactersListViewModel = viewModel {
         val service = RetrofitInstance.createCharactersService()
-        val repository = CharactersRepository(service)
-        CharactersListViewModel(repository)
+        val charactersRepository = CharactersRepository(service)
+        val getCharactersListUseCase = GetCharactersListUseCase(charactersRepository)
+        CharactersListViewModel(getCharactersListUseCase)
     }
 ) {
     val charactersList = viewModel.characters.collectAsLazyPagingItems()

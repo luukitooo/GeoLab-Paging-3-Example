@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    kotlin("plugin.serialization") version "2.4.0"
 }
 
 android {
@@ -71,4 +72,8 @@ dependencies {
     // Paging 3
     implementation("androidx.paging:paging-common:3.4.2")
     implementation("androidx.paging:paging-compose:3.4.2")
+
+    // Navigation 3
+    implementation("androidx.navigation3:navigation3-runtime:1.2.0-alpha05")
+    implementation("androidx.navigation3:navigation3-ui:1.2.0-alpha05")
 }

@@ -5,12 +5,13 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import ge.luukitoo.pagingdemo.data.repository.CharactersRepository
+import ge.luukitoo.pagingdemo.domain.usecase.GetCharactersListUseCase
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 
 class CharactersListViewModel(
-    private val repository: CharactersRepository
+    private val getCharactersListUseCase: GetCharactersListUseCase
 ) : ViewModel() {
 
-    val characters = repository.getPagedCharacters().cachedIn(viewModelScope)
+    val characters = getCharactersListUseCase.execute().cachedIn(viewModelScope)
 }
